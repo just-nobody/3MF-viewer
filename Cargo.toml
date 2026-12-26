@@ -1,0 +1,19 @@
+[package]
+name = "viewer3mf"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# rfd ir zip versijos parinktos taip, kad užtektų vien Rust (naujesnėms reikia MinGW „as“).
+three-d = { version = "0.19", default-features = false, features = ["window"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+quick-xml = "0.43"
+rfd = "0.14"
+winit = "0.28"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
